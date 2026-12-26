@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330" viewBox="0 0 480 330">
+  <title>Illustrated street grid and river crossings</title>
+  <defs>
+    <pattern id="blocks" width="86" height="88" patternUnits="userSpaceOnUse">
+      <path d="M1 1h84v86H1zM0 22h33V1m0 21v18h53M0 42h33v45M60 1v39m-7 0v47M0 58h33m20 6h33M18 58v29m55-47v24M0 10h17" fill="none" stroke="#222035" stroke-width="1.5"/>
+      <path d="M4 4h10v3H4zM36 4h21v15H36zM56 67h26v16H56zM4 45h26v10H4z" fill="#928ccd"/>
+    </pattern>
+    <pattern id="west" href="#blocks" patternTransform="rotate(23) scale(.84)"/>
+    <pattern id="east" href="#blocks" patternTransform="rotate(-11) scale(.7)"/>
+    <pattern id="south" href="#blocks" patternTransform="rotate(-35) scale(.88)"/>
+    <path id="main" d="M-12 147 108 45 177-13M108 45l53 72 14 79-108 94-75 15M161 117 300-7M-5 64 84 65M40-5 0 91M18 140l90 120 50 79M175 196 256 337M93 343l113-82 38-45L506 38M246 213l-19-34-56-38M244 216l96 39 54 85M306 96l24-60 100-46M330 36l105 129 50 23M395 339l16-64 28-44 54-5M340 255l65-84 91-44M331 263l-30 80M470-6l-81 86M236 53l36 58M480 293l-76-22"/>
+    <path id="river" d="M-20 231C72 243 83 371 174 319S147 131 283 116 384 185 505 77"/>
+    <path id="bridges" d="M26 213 0 276M104 276l-42 59M149 290l23 61M159 222l84-5M178 146l65 39M259 82l8 71M344 95l-7 80M431 89l30 65"/>
+  </defs>
+  <rect width="480" height="330" fill="#bcb9ec"/>
+  <rect width="480" height="330" fill="url(#east)"/>
+  <path d="M0 0H174L108 45 161 117 295 0H314L197 171 205 276 122 330H0Z" fill="#bcb9ec"/>
+  <path d="M0 0H174L108 45 161 117 295 0H314L197 171 205 276 122 330H0Z" fill="url(#west)"/>
+  <path d="M135 330 206 261 244 216 465 71 480 75V330Z" fill="#bcb9ec"/>
+  <path d="M135 330 206 261 244 216 465 71 480 75V330Z" fill="url(#south)"/>
+  <path d="M37 157l61-26 22 52-47 20-20-8zm317 27 29-17 14 16-30 36zM166 22l32-26 22 34-29 22zM279 287l37-25-18 56z" stroke="#201f32" stroke-width="2" fill="#938ccf"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#main" stroke="#bcb9ec" stroke-width="9"/>
+    <use href="#main" stroke="#1e1d29" stroke-width="4"/>
+    <use href="#river" stroke="#bcb9ec" stroke-width="46"/>
+    <use href="#river" stroke="#191823" stroke-width="37"/>
+    <use href="#bridges" stroke="#191823" stroke-width="9"/>
+    <use href="#bridges" stroke="#bcb9ec" stroke-width="5"/>
+  </g>
+</svg>
