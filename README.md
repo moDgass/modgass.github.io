@@ -6,7 +6,7 @@ The site includes working project demos, case studies, a dark theme, a print-rea
 
 ## TallyVeil
 
-The `tallyveil/` folder contains the static release of the [review app](https://github.com/moDgass/tandem). After updating that app, run its tests and integrity check, then copy the HTML, scripts, styles, logo and fonts together to keep both Pages addresses in sync.
+Publish the review app from its [own repository](https://github.com/moDgass/tallyveil). Leave `tandem/index.html` in place to redirect existing bookmarks, including links to temporary reviews.
 
 ## Local preview
 
