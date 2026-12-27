@@ -420,6 +420,11 @@ h2 {
   margin: 18px 0 26px;
   max-width: 42ch;
 }
+.tallyveil-copy p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
 .tallyveil-links {
   display: flex;
   align-items: center;

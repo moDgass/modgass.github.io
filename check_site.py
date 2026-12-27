@@ -79,7 +79,7 @@ if __name__ == "__main__":
         if link.startswith("#"):
             assert link[1:] in scan.ids, link
         elif link.startswith("https://"):
-            assert urlsplit(link).netloc in {"github.com", "modgass.github.io", "www.linkedin.com"}, link
+            assert urlsplit(link).netloc in {"github.com", "modgass.github.io", "www.linkedin.com", "tallyveil.pages.dev"}, link
         elif not link.startswith(("mailto:", "tel:")):
             url = urlsplit(link)
             assert not url.scheme and not url.netloc
