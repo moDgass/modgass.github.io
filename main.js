@@ -99,14 +99,25 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 }
 
 const studies = {
+  county: {
+    label: 'Health insurance · Public data',
+    title: 'County Lens',
+    content: `
+      <p><strong>How much would other insurers have to grow if the largest insurer in a county scaled back?</strong></p>
+      <p>I processed 24.6 million rows from seven December CMS releases, matched plans to parent companies and built an interactive map of 2,207 counties. The scenario tool shows the possible effect of hidden enrollment counts instead of filling them in.</p>
+      <p>In Marion County, Indiana, a hypothetical 50% reduction in the leader’s enrollment would affect between 13,855 and 14,065 enrollees. The calculation assumes everyone finds another insurer. It can’t establish plan availability or capacity.</p>
+      <p>I also tested a model that ranks counties by the chance of a large shift in market share. It beat the prior-year ranking on average precision in three annual tests. The simpler ranking found three more events in the top 100 in 2026.</p>
+      <a class="demo-link" href="https://modgass.github.io/Medicare-Market-Resilience/">Explore County Lens ↗</a>`,
+  },
   spotify: {
     label: 'Time series forecasting',
     title: 'Spotify Chart Forecasting',
     content: `
-      <p><strong>How accurately can yesterday’s chart data predict today’s stream count?</strong></p>
-      <p>I combined more than 50,000 Spotify chart records with track metadata. I gave the models a track’s recent stream counts and a measure of its momentum over the previous week.</p>
-      <p>A random split could let the model learn from the future. Instead, I used three rounds of chronological validation, training on older records and testing on newer ones.</p>
-      <p>Of the three models I tested, XGBoost performed best. On the held-out test set, its mean absolute percentage error was <strong>4.54%</strong> and its R² was <strong>0.9839</strong>.</p>`,
+      <p><strong>Can we forecast tomorrow’s stream counts and tell which songs might drop off the chart?</strong></p>
+      <p>I built separate models for stream counts and chart retention. When a song leaves a chart, its stream count is unknown. I score the stream forecast only when the song returns and include exits in the retention evaluation.</p>
+      <p>Across 363,674 observed next-day counts in 71 markets, a seven-day LightGBM model cut mean absolute error by <strong>30.3%</strong> versus repeating yesterday’s count. The retention model reached <strong>0.920 ROC-AUC</strong> on the same 28-day holdout.</p>
+      <p>Next Play checks 16 daily charts every two hours. Pin a song to compare tracks or see how earlier forecasts held up when new charts arrived.</p>
+      <a class="demo-link" href="https://modgass.github.io/Spotify-Chart-Duration-Forecast/">Open Next Play ↗</a>`,
   },
   connect: {
     label: 'Game search · With Mohammed Zuhair',
@@ -126,21 +137,14 @@ const studies = {
       <p>Minimax won three more games at 100 milliseconds. MCTS won more often at both longer time limits. These results apply to our openings and hardware.</p>`,
   },
   search: {
-    label: 'Outcome prediction · Public data',
+    label: 'Temporal validation · Public data',
     title: 'UK Stop and Search',
     content: `
-      <p><strong>Can patterns in public police records help predict which searches end with no further action?</strong></p>
-      <p>I combined 1,459 monthly files from February 2023 through January 2026, built 55 features in Python and trained XGBoost on AWS SageMaker.</p>
-      <table>
-        <caption>Local experiment on a sample of the records</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">ROC-AUC</th><th scope="col">Accuracy</th><th scope="col">F1</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">XGBoost</th><td>0.8801</td><td>82.36%</td><td>0.7008</td></tr>
-          <tr><th scope="row">XGBoost + logistic regression</th><td>0.8781</td><td>92.53%</td><td>0.7049</td></tr>
-        </tbody>
-      </table>
-      <p>Adding logistic regression improved accuracy by over ten percentage points. The F1 score, which combines precision and recall, barely changed.</p>
-      <p>These results describe recorded police decisions. They can’t establish whether a search was justified or fair.</p>`,
+      <p><strong>What can we learn from recorded search context without using fields created after the search?</strong></p>
+      <p>I audited 1,776,593 records from England and Wales. Over 72,000 had no recorded outcome. I excluded those from classification and mapped reporting gaps across forces.</p>
+      <p>After removing outcome-linked fields, one classifier reached <strong>69.68% accuracy</strong> against a 69.50% majority baseline. Its recall for action was only 2.30% at the default threshold.</p>
+      <p>Monthly forecasts were more useful. A blend of past rates reduced mean absolute error by <strong>11.2%</strong> across 239 force-months compared with using the last available rate. The results describe reporting and recorded decisions. They cannot establish whether a search was justified.</p>
+      <a class="demo-link" href="https://modgass.github.io/UnitedKingdom-stop-search-outcome-prediction/">Explore the map ↗</a>`,
   },
 }
 
