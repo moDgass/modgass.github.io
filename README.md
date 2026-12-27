@@ -2,7 +2,11 @@
 
 [Open the portfolio](https://modgass.github.io/)
 
-The site includes working project demos, case studies, a dark theme, a print-ready résumé and links to the source repositories. Selected work includes [County Lens](https://modgass.github.io/Medicare-Market-Resilience/), [Next Play](https://modgass.github.io/Spotify-Chart-Duration-Forecast/) and [Tandem](https://modgass.github.io/tandem/).
+The site includes working project demos, case studies, a dark theme, a print-ready résumé and links to the source repositories. Selected work includes [County Lens](https://modgass.github.io/Medicare-Market-Resilience/), [Next Play](https://modgass.github.io/Spotify-Chart-Duration-Forecast/) and [TallyVeil](https://modgass.github.io/tallyveil/).
+
+## TallyVeil
+
+The `tallyveil/` folder contains the static release of the [review app](https://github.com/moDgass/tandem). After updating that app, run its tests and integrity check, then copy the HTML, scripts, styles, logo and fonts together to keep both Pages addresses in sync.
 
 ## Local preview
 
