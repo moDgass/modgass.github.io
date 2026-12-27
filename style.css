@@ -389,6 +389,76 @@ h2 {
 .project:hover h3 svg {
   transform: translate(2px, -2px);
 }
+#tandem {
+  --ink: #1b1925;
+  --bg: #fff;
+  display: grid;
+  grid-template-columns: 43% 57%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(108deg, #eae7ff 10%, #c7befa 100%);
+  margin-bottom: clamp(26px, 2.7vw, 42px);
+}
+.tandem-copy {
+  padding: clamp(28px, 3.7vw, 60px);
+  color: var(--ink);
+  align-self: center;
+}
+#tandem-name {
+  display: flex;
+  align-items: center;
+  gap: .18em;
+  font: 640 clamp(34px, 3.3vw, 54px)/1.1 var(--display);
+  letter-spacing: -.047em;
+}
+#tandem-name img {
+  width: 1em;
+  height: 1em;
+}
+.tandem-copy p {
+  font-size: clamp(16px, 1.27vw, 20px);
+  margin: 18px 0 26px;
+  max-width: 42ch;
+}
+.tandem-links {
+  display: flex;
+  align-items: center;
+  gap: 14px clamp(17px, 2vw, 32px);
+  flex-wrap: wrap;
+}
+.tandem-links .pill {
+  height: 46px;
+  padding-inline: 20px;
+  gap: 11px;
+}
+.tandem-preview {
+  display: flex;
+  align-items: center;
+  padding: 7% 7% 7% 0;
+  outline-offset: -6px;
+}
+.tandem-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  box-shadow: 0 12px 36px #33246826, 0 2px 6px #33246812;
+  transition: transform .35s ease;
+}
+.tandem-preview:is(:hover, :focus-visible) img {
+  transform: translateY(-5px);
+}
+@media (max-width: 1020px) {
+  #tandem {grid-template-columns: 49% 51%;}
+  .tandem-links .text-link {font-size: 14px;}
+}
+@media (max-width: 750px) {
+  #tandem {grid-template-columns: minmax(0, 1fr);}
+  .tandem-copy {padding: 26px 6% 22px;}
+  .tandem-copy p {margin: 14px 0 20px; max-width: none;}
+  .tandem-preview {padding: 0 6% 6%;}
+  .tandem-links .text-link {font-size: 13px; gap: 4px;}
+}
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
