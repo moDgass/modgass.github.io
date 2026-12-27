@@ -116,7 +116,7 @@ const studies = {
       <p><strong>Can we forecast tomorrow’s stream counts and tell which songs might drop off the chart?</strong></p>
       <p>I built separate models for stream counts and chart retention. When a song leaves a chart, its stream count is unknown. I score the stream forecast only when the song returns and include exits in the retention evaluation.</p>
       <p>Across 363,674 observed next-day counts in 71 markets, a seven-day LightGBM model cut mean absolute error by <strong>30.3%</strong> versus repeating yesterday’s count. The retention model reached <strong>0.920 ROC-AUC</strong> on the same 28-day holdout.</p>
-      <p>Next Play checks 16 daily charts every two hours. Pin a song to compare tracks or see how earlier forecasts held up when new charts arrived.</p>
+      <p>Next Play checks 16 daily charts every two hours. Select a track to see daily streams, changes in rank and chart history. Compare it across markets or pin a second song to compare forecasts.</p>
       <a class="demo-link" href="https://modgass.github.io/Spotify-Chart-Duration-Forecast/">Open Next Play ↗</a>`,
   },
   connect: {
