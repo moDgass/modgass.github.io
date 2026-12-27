@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Mohamed Gassama — Computer Science &amp; AI</title>
     <meta
@@ -9,8 +11,8 @@
       content="Mohamed Gassama, computer science student at Indiana University and AI Fellow at Handshake. Projects in data science, machine learning and game AI."
     />
     <link rel="icon" type="image/svg+xml" href="assets/mg.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="main.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=f96fbbc45813e84c" integrity="sha384-+W+7xFgT6EyJVU6iG2A1tpkDj/3AmqvqR5wF4Zvo7a6fQa6cU4FXyk6KzaNByS8p" />
+    <script src="main.js?v=58427f3038e8e264" integrity="sha384-WEJ/MDjo4mSeQjT+Bo7bIbwfqI1SCnW+d/Wxpi8U8RbpsYjaTkWusOTRt6K9YVKU" defer></script>
   </head>
   <body id="top">
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -101,7 +103,7 @@
             <a class="pill solid" href="#work"
               >View my work <svg><use href="#down" /></svg
             ></a>
-            <a class="pill resume" href="Mohamed-Gassama.pdf" target="_blank" rel="noopener"
+            <a class="pill resume" href="Mohamed-Gassama.pdf" target="_blank" rel="noopener noreferrer"
               >Résumé <svg><use href="#ne" /></svg
             ></a>
           </div>
@@ -112,7 +114,7 @@
           <h2>
             <svg><use href="#asterisk" /></svg>Selected work
           </h2>
-          <a href="https://github.com/moDgass" target="_blank" rel="noopener" class="text-link"
+          <a href="https://github.com/moDgass" target="_blank" rel="noopener noreferrer" class="text-link"
             ><svg><use href="#github" /></svg> GitHub <svg><use href="#ne" /></svg
           ></a>
         </div>
@@ -178,15 +180,15 @@
               eight sample pairs side by side, then reveal where the new prompt helped or hurt.
             </p>
             <div class="tandem-links">
-              <a class="pill solid" href="https://modgass.github.io/tandem/" target="_blank" rel="noopener">
+              <a class="pill solid" href="https://modgass.github.io/tandem/" target="_blank" rel="noopener noreferrer">
                 Try Tandem <svg><use href="#ne" /></svg>
               </a>
-              <a class="text-link" href="https://github.com/moDgass/tandem" target="_blank" rel="noopener">
+              <a class="text-link" href="https://github.com/moDgass/tandem" target="_blank" rel="noopener noreferrer">
                 Source code <svg><use href="#ne" /></svg>
               </a>
             </div>
           </div>
-          <a class="tandem-preview" href="https://modgass.github.io/tandem/" target="_blank" rel="noopener"
+          <a class="tandem-preview" href="https://modgass.github.io/tandem/" target="_blank" rel="noopener noreferrer"
              aria-label="Open Tandem’s sample review">
             <img src="assets/tandem-review.png" width="1680" height="1080" loading="lazy"
                  alt="Tandem showing two answers to a campus library question with blind scoring controls." />
@@ -312,7 +314,7 @@
             I’m a Hudson &amp; Holland Scholar, a mentor with Black Men Evolve, and a member of NSBE and
             ColorStack.
           </p>
-          <a class="text-link" href="Mohamed-Gassama.pdf" target="_blank" rel="noopener"
+          <a class="text-link" href="Mohamed-Gassama.pdf" target="_blank" rel="noopener noreferrer"
             >View résumé <svg><use href="#ne" /></svg
           ></a>
         </div>
@@ -345,13 +347,13 @@
         </div>
         <div class="bottom">
           <small>© <span id="year"></span> Mohamed Gassama</small>
-          <a href="https://github.com/moDgass" target="_blank" rel="noopener" class="text-link"
+          <a href="https://github.com/moDgass" target="_blank" rel="noopener noreferrer" class="text-link"
             >GitHub <svg><use href="#ne" /></svg
           ></a>
           <a
             href="https://www.linkedin.com/in/mohamed-gassama0/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             class="text-link"
             >LinkedIn <svg><use href="#ne" /></svg
           ></a>
@@ -361,6 +363,41 @@
         </div>
       </div>
     </footer>
+    <template id="study-county" data-label="Health insurance · Public data">
+      <p><strong>How much would other insurers have to grow if the largest insurer in a county scaled back?</strong></p>
+      <p>I processed 24.6 million rows from seven December CMS releases, matched plans to parent companies and built an interactive map of 2,207 counties. The scenario tool shows the possible effect of hidden enrollment counts instead of filling them in.</p>
+      <p>In Marion County, Indiana, a hypothetical 50% reduction in the leader’s enrollment would affect between 13,855 and 14,065 enrollees. The calculation assumes everyone finds another insurer. It can’t establish plan availability or capacity.</p>
+      <p>I also tested a model that ranks counties by the chance of a large shift in market share. It beat the prior-year ranking on average precision in three annual tests. The simpler ranking found three more events in the top 100 in 2026.</p>
+      <a class="demo-link" href="https://modgass.github.io/Medicare-Market-Resilience/">Explore County Lens ↗</a>
+    </template>
+    <template id="study-spotify" data-label="Time series forecasting">
+      <p><strong>Can we forecast tomorrow’s stream counts and tell which songs might drop off the chart?</strong></p>
+      <p>I built separate models for stream counts and chart retention. When a song leaves a chart, its stream count is unknown. I score the stream forecast only when the song returns and include exits in the retention evaluation.</p>
+      <p>Across 363,674 observed next-day counts in 71 markets, a seven-day LightGBM model cut mean absolute error by <strong>30.3%</strong> versus repeating yesterday’s count. The retention model reached <strong>0.920 ROC-AUC</strong> on the same 28-day holdout.</p>
+      <p>Next Play checks 16 daily charts every two hours. Select a track to see daily streams, changes in rank and chart history. Compare it across markets or pin a second song to compare forecasts.</p>
+      <a class="demo-link" href="https://modgass.github.io/Spotify-Chart-Duration-Forecast/">Open Next Play ↗</a>
+    </template>
+    <template id="study-connect" data-label="Game search · With Mohammed Zuhair">
+      <p><strong>Which search algorithm makes better moves under a time limit?</strong></p>
+      <p>We built two agents in Python. Minimax looks ahead for the best response to an opponent’s moves. Monte Carlo tree search (MCTS) estimates move quality by simulating games.</p>
+      <p>We tested 50 openings twice at each time limit, switching which agent played first. Choose a time per move to see the results for those 100 games.</p>
+      <fieldset>
+        <legend>Time per move</legend>
+        <label><input type="radio" name="budget" value="100" checked>100 ms</label>
+        <label><input type="radio" name="budget" value="500">500 ms</label>
+        <label><input type="radio" name="budget" value="1000">1 sec</label>
+        <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <output aria-live="polite"></output>
+      </fieldset>
+      <p>Minimax won three more games at 100 milliseconds. MCTS won more often at both longer time limits. These results apply to our openings and hardware.</p>
+    </template>
+    <template id="study-search" data-label="Temporal validation · Public data">
+      <p><strong>What can we learn from recorded search context without using fields created after the search?</strong></p>
+      <p>I audited 1,776,593 records from England and Wales. Over 72,000 had no recorded outcome. I excluded those from classification and mapped reporting gaps across forces.</p>
+      <p>After removing outcome-linked fields, one classifier reached <strong>69.68% accuracy</strong> against a 69.50% majority baseline. Its recall for action was only 2.30% at the default threshold.</p>
+      <p>Monthly forecasts were more useful. A blend of past rates reduced mean absolute error by <strong>11.2%</strong> across 239 force-months compared with using the last available rate. The results describe reporting and recorded decisions. They cannot establish whether a search was justified.</p>
+      <a class="demo-link" href="https://modgass.github.io/UnitedKingdom-stop-search-outcome-prediction/">Explore the map ↗</a>
+    </template>
     <dialog aria-labelledby="study-title">
       <form method="dialog">
         <span class="mono" id="study-label"></span>
@@ -368,7 +405,12 @@
           <svg><use href="#close" /></svg>
         </button>
       </form>
-      <div id="details"></div>
+      <div id="details">
+        <h2 id="study-title"></h2>
+        <div id="study-body"></div>
+        <a id="study-source" class="pill solid" target="_blank" rel="noopener noreferrer"
+          >View on GitHub <svg><use href="#ne" /></svg></a>
+      </div>
     </dialog>
   </body>
 </html>
