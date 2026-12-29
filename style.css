@@ -389,7 +389,7 @@ h2 {
 .project:hover h3 svg {
   transform: translate(2px, -2px);
 }
-#tallyveil {
+.app-feature {
   --ink: #1b1925;
   --bg: #fff;
   display: grid;
@@ -399,50 +399,54 @@ h2 {
   background: linear-gradient(108deg, #eae7ff 10%, #c7befa 100%);
   margin-bottom: clamp(26px, 2.7vw, 42px);
 }
-.tallyveil-copy {
+#plateandpace {
+  --ink: #133d30;
+  background: linear-gradient(108deg, #e5f6dd 10%, #b1dbbd 100%);
+}
+.app-copy {
   padding: clamp(28px, 3.7vw, 60px);
   color: var(--ink);
   align-self: center;
 }
-#tallyveil-name {
+.app-feature h3 {
   display: flex;
   align-items: center;
   gap: .18em;
-  font: 640 clamp(34px, 3.3vw, 54px)/1.1 var(--display);
+  font: 640 clamp(30px, 3.3vw, 54px)/1.1 var(--display);
   letter-spacing: -.047em;
 }
-#tallyveil-name img {
+.app-feature h3 img {
   width: 1em;
   height: 1em;
 }
-.tallyveil-copy p {
+.app-copy p {
   font-size: clamp(16px, 1.27vw, 20px);
   margin: 18px 0 26px;
   max-width: 42ch;
 }
-.tallyveil-copy p a {
+.app-copy p a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: .16em;
 }
-.tallyveil-links {
+.app-links {
   display: flex;
   align-items: center;
   gap: 14px clamp(17px, 2vw, 32px);
   flex-wrap: wrap;
 }
-.tallyveil-links .pill {
+.app-links .pill {
   height: 46px;
   padding-inline: 20px;
   gap: 11px;
 }
-.tallyveil-preview {
+.app-preview {
   display: flex;
   align-items: center;
   padding: 7% 7% 7% 0;
   outline-offset: -6px;
 }
-.tallyveil-preview img {
+.app-preview img {
   display: block;
   width: 100%;
   height: auto;
@@ -450,19 +454,19 @@ h2 {
   box-shadow: 0 12px 36px #33246826, 0 2px 6px #33246812;
   transition: transform .35s ease;
 }
-.tallyveil-preview:is(:hover, :focus-visible) img {
+.app-preview:is(:hover, :focus-visible) img {
   transform: translateY(-5px);
 }
 @media (max-width: 1020px) {
-  #tallyveil {grid-template-columns: 49% 51%;}
-  .tallyveil-links .text-link {font-size: 14px;}
+  .app-feature {grid-template-columns: 49% 51%;}
+  .app-links .text-link {font-size: 14px;}
 }
 @media (max-width: 750px) {
-  #tallyveil {grid-template-columns: minmax(0, 1fr);}
-  .tallyveil-copy {padding: 26px 6% 22px;}
-  .tallyveil-copy p {margin: 14px 0 20px; max-width: none;}
-  .tallyveil-preview {padding: 0 6% 6%;}
-  .tallyveil-links .text-link {font-size: 13px; gap: 4px;}
+  .app-feature {grid-template-columns: minmax(0, 1fr);}
+  .app-copy {padding: 26px 6% 22px;}
+  .app-copy p {margin: 14px 0 20px; max-width: none;}
+  .app-preview {padding: 0 6% 6%;}
+  .app-links .text-link {font-size: 13px; gap: 4px;}
 }
 .gallery {
   display: grid;
@@ -599,7 +603,7 @@ h3 {
 .split > div {
   max-width: 720px;
 }
-article + article {
+#experience article + article {
   margin-top: 36px;
   padding-top: 36px;
   border-top: 1px solid var(--line);

@@ -2,11 +2,14 @@
 
 [Open the portfolio](https://modgass.github.io/)
 
-The site includes working project demos, case studies, a dark theme, a print-ready résumé and links to the source repositories. Selected work includes [County Lens](https://modgass.github.io/Medicare-Market-Resilience/), [Next Play](https://modgass.github.io/Spotify-Chart-Duration-Forecast/) and [TallyVeil](https://modgass.github.io/tallyveil/).
+The site includes working project demos, case studies, a dark theme, a print-ready résumé and links to the source repositories. Selected work includes [County Lens](https://modgass.github.io/Medicare-Market-Resilience/) and [Next Play](https://modgass.github.io/Spotify-Chart-Duration-Forecast/).
 
-## TallyVeil
+## Featured apps
 
-Publish the review app from its [own repository](https://github.com/moDgass/tallyveil). Leave `tandem/index.html` in place to redirect existing bookmarks, including links to temporary reviews.
+- [TallyVeil](https://tallyveil.pages.dev/app) lets you grade chatbot answers blind and retest a fix. [Try the fictional retail case](https://tallyveil.pages.dev/app?temporary=release) or [view the source](https://github.com/moDgass/tallyveil).
+- [Plate & Pace](https://plateandpace.pages.dev/) compares the cost of a serving with the full checkout total. [Compare packages](https://plateandpace.pages.dev/#packs-bloomington) or [view the source](https://github.com/moDgass/plateandpace).
+
+The app buttons and examples link directly to Cloudflare. Leave `tandem/index.html` in place for existing GitHub Pages bookmarks.
 
 ## Local preview
 

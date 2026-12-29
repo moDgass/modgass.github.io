@@ -79,11 +79,14 @@ if __name__ == "__main__":
         if link.startswith("#"):
             assert link[1:] in scan.ids, link
         elif link.startswith("https://"):
-            assert urlsplit(link).netloc in {"github.com", "modgass.github.io", "www.linkedin.com", "tallyveil.pages.dev"}, link
+            assert urlsplit(link).netloc in {"github.com", "modgass.github.io", "www.linkedin.com", "tallyveil.pages.dev", "plateandpace.pages.dev"}, link
         elif not link.startswith(("mailto:", "tel:")):
             url = urlsplit(link)
             assert not url.scheme and not url.netloc
             asset = Path(url.path).resolve()
             assert Path.cwd() in asset.parents and asset.is_file(), link
     assert "Mohamed-Gassama.pdf" in scan.links
+    for app, url in (("tallyveil", "https://tallyveil.pages.dev/app"), ("plateandpace", "https://plateandpace.pages.dev/")):
+        assert url in scan.links and f"https://github.com/moDgass/{app}" in scan.links
+        assert not any(link.startswith(f"https://modgass.github.io/{app}/") for link in scan.links)
     print(f"Checked {len(scan.links)} references and {len(scan.studies)} case studies")
