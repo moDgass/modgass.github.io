@@ -388,18 +388,18 @@
       </div>
     </footer>
     <template id="study-county" data-label="Health insurance · Public data">
-      <p><strong>How much would other insurers have to grow if the largest insurer in a county scaled back?</strong></p>
-      <p>I processed 24.6 million rows from seven December CMS releases, matched plans to parent companies and built an interactive map of 2,207 counties. The scenario tool shows the possible effect of hidden enrollment counts instead of filling them in.</p>
-      <p>In Marion County, Indiana, a hypothetical 50% reduction in the leader’s enrollment would affect between 13,855 and 14,065 enrollees. If other parents could grow by 20%, the scenario would leave a gap of <strong>2,242–2,580</strong> enrollments. The growth limit is adjustable. Actual capacity is unknown.</p>
+      <p><strong>What happens when an insurer scales back across many counties at once?</strong></p>
+      <p>I processed 24.6 million rows from seven December CMS releases, matched plans to parent companies and built an interactive map of 2,207 counties. I used SQL to reconcile 186,055 county and parent records and kept the uncertainty from suppressed counts visible.</p>
+      <p>Try a hypothetical 50% withdrawal by Humana in Indiana. With other insurers growing up to 20% in each county, <strong>61 to 73 of 85 counties</strong> would exceed that limit. A surplus in one county cannot cover a shortage elsewhere in this scenario.</p>
       <p>I also tested a model that ranks counties by the chance of a large shift in market share. It beat the prior-year ranking on average precision in three annual tests. The simpler ranking found three more events in the top 100 in 2026.</p>
-      <a class="demo-link" href="https://modgass.github.io/Medicare-Market-Resilience/">Explore County Lens ↗</a>
+      <a class="demo-link" href="https://modgass.github.io/Medicare-Market-Resilience/?county=18097&amp;shock=50&amp;limit=20&amp;parent=Humana+Inc.&amp;area=IN#footprint">Explore the Indiana scenario ↗</a>
     </template>
     <template id="study-spotify" data-label="Time series forecasting">
-      <p><strong>Can we forecast tomorrow’s stream counts and tell which songs might drop off the chart?</strong></p>
+      <p><strong>How well can we predict streams one day and one week ahead?</strong></p>
       <p>I built separate models for stream counts and chart retention. When a song leaves a chart, its stream count is unknown. I score the stream forecast only when the song returns and include exits in the retention evaluation.</p>
-      <p>Across 363,674 observed next-day counts in 71 markets, a seven-day LightGBM model cut mean absolute error by <strong>30.3%</strong> versus repeating yesterday’s count. The retention model reached <strong>0.920 ROC-AUC</strong> on the same 28-day holdout.</p>
-      <p>Next Play checks 16 daily charts every two hours. Select a track to see daily streams, changes in rank and chart history. Use Forecast checks to separate advance predictions from delayed estimates and compare predicted chart retention with observed returns.</p>
-      <a class="demo-link" href="https://modgass.github.io/Spotify-Chart-Duration-Forecast/">Open Next Play ↗</a>
+      <p>Across 363,674 observed next-day counts in 71 markets, a LightGBM model using seven days of history cut mean absolute error by <strong>30.3%</strong> versus repeating yesterday’s count. The retention model reached <strong>0.920 ROC-AUC</strong> on the same 28-day holdout.</p>
+      <p>For the same weekday a week ahead, a separate model cut error by <strong>14.2%</strong> against repeating the latest count. It beat that benchmark in 68 of 71 markets in a historical replay. Switch horizons on any of the 16 live charts to compare estimates and check later results.</p>
+      <a class="demo-link" href="https://modgass.github.io/Spotify-Chart-Duration-Forecast/?market=us&amp;horizon=7">See the week-ahead forecasts ↗</a>
     </template>
     <template id="study-connect" data-label="Game search · With Mohammed Zuhair">
       <p><strong>Which search algorithm makes better moves under a time limit?</strong></p>
@@ -424,11 +424,11 @@
       <a class="demo-link" href="https://modgass.github.io/UnitedKingdom-stop-search-outcome-prediction/">Explore the map ↗</a>
     </template>
     <template id="study-stairs" data-label="Wearable analytics · Signal processing">
-      <p><strong>Can a phone distinguish level walking from stairs in 2.56 seconds?</strong></p>
-      <p>I used acceleration and rotation from a waist-mounted phone to build a 279-feature classifier. I kept participants separate across training and evaluation so neighboring windows from one person could never land on opposite sides of the split.</p>
-      <p>On 1,387 walking windows from nine held-out participants, it reached <strong>99.73% balanced accuracy</strong>. The task assumes the wearer is already walking.</p>
-      <p>Rotate a recording to see which features change the score. The browser and Python API break the same prediction into contributions from magnitude, shape, frequency, rhythm and coordination.</p>
-      <a class="demo-link" href="https://modgass.github.io/StairSignal/">Try the motion classifier ↗</a>
+      <p><strong>Does a stair classifier trained at the waist still work in a front pocket?</strong></p>
+      <p>My waist model reached <strong>99.73% balanced accuracy</strong> on 1,387 walking windows from nine unseen participants. On pocket recordings from a different study it fell to 50.5%. The phone, participants and study protocol also changed.</p>
+      <p>I trained a pocket model on 18 other volunteers using 98 measurements that are stable when the sensor axes rotate. On the same 1,179 pocket windows from six held-out people, it reached <strong>92.0% balanced accuracy</strong> and <strong>0.972 ROC-AUC</strong>.</p>
+      <p>Choose a placement, rotate a 2.56-second recording and inspect how the model scored it. The browser and Python API use the same weights. Both models assume the person is walking.</p>
+      <a class="demo-link" href="https://modgass.github.io/StairSignal/?placement=pocket">Try front-pocket mode ↗</a>
     </template>
     <template id="study-cognition" data-label="Model evaluation · Paired bootstrap">
       <p><strong>Which errors changed when I added cognitive assessment scores?</strong></p>
