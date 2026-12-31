@@ -73,7 +73,8 @@ if __name__ == "__main__":
                  "script-src-attr", "object-src", "worker-src"):
         assert name + " 'none'" in scan.policy, name
     assert len(scan.policy) == len({part.split()[0] for part in scan.policy})
-    assert {"county","spotify","search","connect"} <= scan.studies
+    assert {"county","spotify","search","connect","stairs","cognition"} <= scan.studies
+    assert {"copy-study","copy-status"} <= scan.ids
     assert scan.studies == scan.templates
     for link in scan.links:
         if link.startswith("#"):

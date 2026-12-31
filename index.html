@@ -11,8 +11,8 @@
       content="Mohamed Gassama, computer science student at Indiana University and AI Fellow at Handshake. Projects in data science, machine learning and game AI."
     />
     <link rel="icon" type="image/svg+xml" href="assets/mg.svg" />
-    <link rel="stylesheet" href="style.css?v=ad1d0b26374c1bc6" integrity="sha384-rR0LJjdMG8YtWztQNehzy53sKJEz6a5252PN/9rjQJ4MZTSmzX8TOl8LVuoryXbG" />
-    <script src="main.js?v=58427f3038e8e264" integrity="sha384-WEJ/MDjo4mSeQjT+Bo7bIbwfqI1SCnW+d/Wxpi8U8RbpsYjaTkWusOTRt6K9YVKU" defer></script>
+    <link rel="stylesheet" href="style.css?v=ffd02b0e6a7ed0f8" integrity="sha384-/9ArDmp+0PhshgXZ4Ost5E+GufHI4K8vaBC6uetCK+c8ssPL/T6ZA8gc+p+98sDy" />
+    <script src="main.js?v=4d1902fd9fc3b770" integrity="sha384-TRkC/Z/Dt3D1zuUcQTbsD/cfOHHHSR/pZW7tgcmFLop1rsKrM/ewxl4eIJlZAZ1P" defer></script>
   </head>
   <body id="top">
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -275,10 +275,10 @@
         </div>
         <div class="more-work" role="navigation" aria-label="Other projects">
           <strong>More projects</strong>
-          <a href="https://modgass.github.io/StairSignal/">StairSignal motion classifier ↗</a>
+          <a data-study="stairs" data-title="StairSignal" href="https://github.com/moDgass/StairSignal">StairSignal motion classifier ↗</a>
           <a href="https://modgass.github.io/Text-Editor-Application/">Desk editor ↗</a>
           <a href="https://github.com/moDgass/Fifa-World-Cup-Sentiment-Analysis">Matchday sentiment ↗</a>
-          <a href="https://github.com/moDgass/Alzheimer-s-Detection">Cognitive assessment study ↗</a>
+          <a data-study="cognition" data-title="Cognitive assessment study" href="https://github.com/moDgass/Alzheimer-s-Detection">Cognitive assessment study ↗</a>
           <a href="https://github.com/moDgass/Weather-Forecast">Weather CLI ↗</a>
           <a href="https://github.com/moDgass/Face-Detection-and-Recognition">Portrait masking ↗</a>
         </div>
@@ -390,7 +390,7 @@
     <template id="study-county" data-label="Health insurance · Public data">
       <p><strong>How much would other insurers have to grow if the largest insurer in a county scaled back?</strong></p>
       <p>I processed 24.6 million rows from seven December CMS releases, matched plans to parent companies and built an interactive map of 2,207 counties. The scenario tool shows the possible effect of hidden enrollment counts instead of filling them in.</p>
-      <p>In Marion County, Indiana, a hypothetical 50% reduction in the leader’s enrollment would affect between 13,855 and 14,065 enrollees. The calculation assumes everyone finds another insurer. It can’t establish plan availability or capacity.</p>
+      <p>In Marion County, Indiana, a hypothetical 50% reduction in the leader’s enrollment would affect between 13,855 and 14,065 enrollees. If other parents could grow by 20%, the scenario would leave a gap of <strong>2,242–2,580</strong> enrollments. The growth limit is adjustable. Actual capacity is unknown.</p>
       <p>I also tested a model that ranks counties by the chance of a large shift in market share. It beat the prior-year ranking on average precision in three annual tests. The simpler ranking found three more events in the top 100 in 2026.</p>
       <a class="demo-link" href="https://modgass.github.io/Medicare-Market-Resilience/">Explore County Lens ↗</a>
     </template>
@@ -398,7 +398,7 @@
       <p><strong>Can we forecast tomorrow’s stream counts and tell which songs might drop off the chart?</strong></p>
       <p>I built separate models for stream counts and chart retention. When a song leaves a chart, its stream count is unknown. I score the stream forecast only when the song returns and include exits in the retention evaluation.</p>
       <p>Across 363,674 observed next-day counts in 71 markets, a seven-day LightGBM model cut mean absolute error by <strong>30.3%</strong> versus repeating yesterday’s count. The retention model reached <strong>0.920 ROC-AUC</strong> on the same 28-day holdout.</p>
-      <p>Next Play checks 16 daily charts every two hours. Select a track to see daily streams, changes in rank and chart history. Compare it across markets or pin a second song to compare forecasts.</p>
+      <p>Next Play checks 16 daily charts every two hours. Select a track to see daily streams, changes in rank and chart history. Use Forecast checks to separate advance predictions from delayed estimates and compare predicted chart retention with observed returns.</p>
       <a class="demo-link" href="https://modgass.github.io/Spotify-Chart-Duration-Forecast/">Open Next Play ↗</a>
     </template>
     <template id="study-connect" data-label="Game search · With Mohammed Zuhair">
@@ -420,7 +420,22 @@
       <p>I audited 1,776,593 records from England and Wales. Over 72,000 had no recorded outcome. I excluded those from classification and mapped reporting gaps across forces.</p>
       <p>After removing outcome-linked fields, one classifier reached <strong>69.68% accuracy</strong> against a 69.50% majority baseline. Its recall for action was only 2.30% at the default threshold.</p>
       <p>Monthly forecasts were more useful. A blend of past rates reduced mean absolute error by <strong>11.2%</strong> across 239 force-months compared with using the last available rate. The results describe reporting and recorded decisions. They cannot establish whether a search was justified.</p>
+      <p>How much could missing outcomes matter? In 430 of 1,657 reportable force-months, assigning different outcomes to missing records could reverse the comparison with the other reporting forces.</p>
       <a class="demo-link" href="https://modgass.github.io/UnitedKingdom-stop-search-outcome-prediction/">Explore the map ↗</a>
+    </template>
+    <template id="study-stairs" data-label="Wearable analytics · Signal processing">
+      <p><strong>Can a phone distinguish level walking from stairs in 2.56 seconds?</strong></p>
+      <p>I used acceleration and rotation from a waist-mounted phone to build a 279-feature classifier. I kept participants separate across training and evaluation so neighboring windows from one person could never land on opposite sides of the split.</p>
+      <p>On 1,387 walking windows from nine held-out participants, it reached <strong>99.73% balanced accuracy</strong>. The task assumes the wearer is already walking.</p>
+      <p>Rotate a recording to see which features change the score. The browser and Python API break the same prediction into contributions from magnitude, shape, frequency, rhythm and coordination.</p>
+      <a class="demo-link" href="https://modgass.github.io/StairSignal/">Try the motion classifier ↗</a>
+    </template>
+    <template id="study-cognition" data-label="Model evaluation · Paired bootstrap">
+      <p><strong>Which errors changed when I added cognitive assessment scores?</strong></p>
+      <p>I compared two five-group models using the same 347 evaluation participants. Adding assessments to age and structural measurements corrected 103 classifications and introduced 17 errors. One small group lost more correct predictions than it gained.</p>
+      <p>Balanced accuracy rose by <strong>20.71 percentage points</strong>. Across 5,000 paired bootstrap samples stratified by group, the 95% interval for the gain was 14.32 to 26.93 points.</p>
+      <p>Assessment scores may contribute to how labels were originally assigned. The comparison explores that overlap and has no clinical validation.</p>
+      <a class="demo-link" href="https://github.com/moDgass/Alzheimer-s-Detection/blob/main/results.json">See group results ↗</a>
     </template>
     <dialog aria-labelledby="study-title">
       <form method="dialog">
@@ -434,6 +449,8 @@
         <div id="study-body"></div>
         <a id="study-source" class="pill solid" target="_blank" rel="noopener noreferrer"
           >View on GitHub <svg><use href="#ne" /></svg></a>
+        <button id="copy-study" class="pill" type="button">Copy case link</button>
+        <span id="copy-status" role="status"></span>
       </div>
     </dialog>
   </body>

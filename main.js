@@ -120,7 +120,10 @@ function startPortfolio() {
       counts[0] + ' Minimax wins · ' + counts[1] + ' MCTS wins · ' + counts[2] + ' draws'
   }
   details.addEventListener('change', showResults)
-  document.querySelectorAll('.project').forEach((link) => {
+  const studies = new Map()
+  let currentStudy = ''
+  let openedHere = false
+  document.querySelectorAll('a[data-study]').forEach((link) => {
     const key = link.dataset.study
     const study = byId('study-' + key)
     const url = link.getAttribute('href')
@@ -128,18 +131,50 @@ function startPortfolio() {
     if (!/^https:\/\/github\.com\/moDgass\/[a-zA-Z0-9_-]+$/.test(url)) return
 
     link.setAttribute('aria-haspopup', 'dialog')
-    link.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      event.preventDefault()
+    studies.set(key, () => {
+      currentStudy = key
+      byId('copy-status').textContent = ''
       byId('study-label').textContent = study.dataset.label
-      byId('study-title').textContent = link.querySelector('h3').textContent.trim()
+      byId('study-title').textContent = link.dataset.title || link.querySelector('h3').textContent.trim()
       byId('study-body').replaceChildren(study.content.cloneNode(true))
       byId('study-source').href = url
       if (key === 'connect') showResults()
-      dialog.showModal()
+      if (!dialog.open) dialog.showModal()
       details.scrollTop = 0
     })
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      history.pushState({study:key}, '', '#case-' + key)
+      openedHere = true
+      studies.get(key)()
+    })
   })
+  function openFromAddress() {
+    openedHere = false
+    const key = location.hash.startsWith('#case-') ? location.hash.slice(6) : ''
+    if (studies.has(key)) studies.get(key)()
+    else if (dialog.open) dialog.close()
+  }
+  window.addEventListener('hashchange', openFromAddress)
+  dialog.addEventListener('close', () => {
+    if (dialog.open || location.hash !== '#case-' + currentStudy) return
+    if (openedHere && history.state?.study === currentStudy) history.back()
+    else history.replaceState(null, '', '#work')
+    openedHere = false
+  })
+  byId('copy-study').addEventListener('click', async () => {
+    const url = new URL(location.protocol === 'file:' ? 'https://modgass.github.io/' : location.href)
+    url.search = ''
+    url.hash = 'case-' + currentStudy
+    try {
+      await navigator.clipboard.writeText(url.href)
+      byId('copy-status').textContent = 'Link copied'
+    } catch {
+      byId('copy-status').textContent = url.href
+    }
+  })
+  openFromAddress()
   dialog.addEventListener('click', (event) => {
     if (event.target !== dialog) return
     const box = dialog.getBoundingClientRect()

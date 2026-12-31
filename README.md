@@ -22,3 +22,7 @@ Project cards link directly to their repositories when JavaScript is disabled. W
 After editing main.js or style.css, run `python check_site.py --update-integrity` and commit index.html together with the changed assets. Use the local HTTP server for previews so browsers can check the file hashes. The security policy permits local scripts, images, styles and fonts. It blocks inline scripts, network connections from scripts, embedded frames and form posts. The portfolio saves only its color preference. Other projects on the same origin share browser storage.
 
 Run `node --check main.js` and `python check_site.py` to verify the project references, page anchors, assets and résumé link. GitHub Pages serves the site from main. Fonts and license files are stored in assets/fonts.
+
+## Link to a study
+
+Open a project and use **Copy case link** to share its analysis. Visitors can open the [StairSignal explanation](https://modgass.github.io/#case-stairs), [County Lens scenario](https://modgass.github.io/#case-county), [Spotify evaluation](https://modgass.github.io/#case-spotify), [recorded outcome analysis](https://modgass.github.io/#case-search) or [cognitive assessment comparison](https://modgass.github.io/#case-cognition) directly. The links preserve the selected study and omit query parameters.

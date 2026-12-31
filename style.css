@@ -1165,3 +1165,7 @@ output {
 .more-work a {color: var(--sub)}
 .more-work a:hover,.demo-link:hover {text-decoration: underline}
 .demo-link {display: inline-block; font-weight: 600; margin: 20px 16px 0 0}
+
+#copy-study{margin-left:8px;color:inherit;border:1px solid currentColor;background:transparent;cursor:pointer}
+#copy-status{display:block;overflow-wrap:anywhere;color:var(--sub);font-size:.9rem;user-select:all;margin-top:10px}
+@media(max-width:480px){#copy-study{margin-left:0;margin-top:10px}}
